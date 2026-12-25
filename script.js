@@ -3,7 +3,8 @@
    Replaces the original React app's interactive pieces:
    1. Toast notifications
    2. ROI calculator (number inputs + custom sliders)
-   3. Footer year
+   3. Free audit form (sent by FormSubmit)
+   4. Footer year
    (Demo booking is handled by the Calendly embed in index.html)
    ========================================================================== */
 (function () {
@@ -137,7 +138,57 @@
     render();
   }
 
-  /* ---------- 3. Footer year ---------- */
+  /* ---------- 3. Free audit form ---------- */
+  function initAuditForm() {
+    const form = $("#audit-form");
+    if (!form) return;
+    const error = $("#audit-error");
+    const success = $("#audit-success");
+    const button = $("button[type=submit]", form);
+    const web = $("#au-web");
+    const EMAIL = "info@ponodigitalsolutions.com";
+    const label = button.textContent;
+
+    function checkWebsite() {
+      const v = web.value.trim();
+      const ok = /^none$/i.test(v) || /^(https?:\/\/)?[^\s\/.]+(\.[^\s\/.]+)+([\/?#]\S*)?$/i.test(v);
+      web.setCustomValidity(!v || ok ? "" : "Enter a website such as yourbusiness.com, or type none.");
+    }
+    web.addEventListener("input", checkWebsite);
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (button.disabled) return;
+      error.hidden = true;
+      button.disabled = true;
+      button.textContent = "Sending...";
+      const stop = new AbortController();
+      const timer = setTimeout(() => stop.abort(), 20000);
+      try {
+        const res = await fetch("https://formsubmit.co/ajax/" + EMAIL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(Object.fromEntries(new FormData(form))),
+          signal: stop.signal,
+        });
+        const data = await res.json();
+        if (!res.ok || String(data.success) !== "true") throw new Error(data.message || "Not sent");
+        form.hidden = true;
+        success.hidden = false;
+        success.focus();
+      } catch (err) {
+        console.error("Audit form:", err);
+        error.innerHTML = 'We couldn’t confirm your request was sent. Please try again, or email us at <a href="mailto:' + EMAIL + '">' + EMAIL + "</a>.";
+        error.hidden = false;
+      } finally {
+        clearTimeout(timer);
+        button.disabled = false;
+        button.textContent = label;
+      }
+    });
+  }
+
+  /* ---------- 4. Footer year ---------- */
   function initYear() {
     const y = $("#year");
     if (y) y.textContent = new Date().getFullYear();
@@ -145,6 +196,7 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     initCalculator();
+    initAuditForm();
     initYear();
   });
 })();
