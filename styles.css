@@ -3286,3 +3286,69 @@ html {
 .pd-toast--error {
   border-left: 4px solid #dc2626;
 }
+
+/* ==========================================================================
+   Local Lead System sections
+   ========================================================================== */
+.pd-hero { padding: 6rem 0 7rem; }
+.pd-accent { color: hsl(200 80% 62%); }
+.pd-check { width: 1.125rem; height: 1.125rem; flex: none; margin-top: 0.2rem; color: hsl(var(--secondary)); }
+.pd-list { display: grid; gap: 0.7rem; }
+.pd-list li { display: flex; gap: 0.65rem; line-height: 1.5; }
+.pd-grid2, .pd-grid3, .pd-grid4 { display: grid; gap: 1.5rem; }
+.pd-stage { display: inline-block; margin-bottom: 0.9rem; padding: 0.25rem 0.75rem; border-radius: 999px; background: hsl(var(--primary)); color: #fff; font-size: 0.85rem; font-weight: 600; }
+.pd-num { display: inline-flex; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; margin-bottom: 1.25rem; border-radius: 999px; background: hsl(var(--primary)); color: #fff; font-weight: 700; }
+.pd-board { background: #fff; color: hsl(var(--primary)); border-radius: 1rem; padding: 1.75rem; box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.45); }
+.pd-board-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; }
+.pd-tag { font-size: 0.8rem; font-weight: 600; padding: 0.2rem 0.65rem; border-radius: 999px; background: hsl(var(--muted)); }
+.pd-board-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+.pd-board-grid > div { background: hsl(var(--muted)); border-radius: 0.6rem; padding: 0.9rem; display: flex; flex-direction: column; justify-content: space-between; }
+.pd-board-grid dt { font-size: 0.8rem; }
+.pd-board-grid dd { font-size: 1.9rem; font-weight: 700; }
+.pd-board-math { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid hsl(var(--border)); display: grid; font-size: 0.9rem; }
+.pd-board-math strong { font-size: 2.5rem; line-height: 1.25; color: hsl(var(--secondary)); }
+.pd-board figcaption { margin-top: 1rem; font-size: 0.8rem; color: hsl(215 16% 40%); }
+.pd-price { display: grid; gap: 1.5rem; max-width: 64rem; margin: 0 auto; }
+.pd-price-main, .pd-price-side { border-radius: 1rem; padding: 2.25rem; }
+.pd-price-main .pd-list { margin-bottom: 2rem; }
+.pd-price-main .pd-check { color: hsl(200 80% 62%); }
+.pd-amount { font-size: 3.5rem; font-weight: 700; line-height: 1.1; margin-bottom: 0.5rem; }
+.pd-amount span { font-size: 1.1rem; font-weight: 500; }
+.pd-add { padding: 1.1rem 0; border-top: 1px solid hsl(var(--border)); }
+.pd-note { margin-top: 1.25rem; }
+.pd-faq { max-width: 48rem; margin: 0 auto; border-top: 1px solid hsl(var(--border)); }
+.pd-faq details { border-bottom: 1px solid hsl(var(--border)); }
+.pd-faq summary { cursor: pointer; padding: 1.2rem 0; font-weight: 600; font-size: 1.05rem; color: hsl(var(--primary)); }
+.pd-faq p { padding: 0 0 1.4rem; color: hsl(215 16% 38%); line-height: 1.65; }
+.pd-formcard { max-width: 44rem; margin: 0 auto; border-radius: 1rem; padding: 2.25rem; box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.45); }
+.pd-fields { display: grid; gap: 1.25rem; }
+.pd-field label { display: block; font-weight: 600; margin-bottom: 0.4rem; }
+.pd-opt { font-weight: 400; color: hsl(215 16% 40%); }
+.pd-field input { width: 100%; height: 3rem; padding: 0 0.9rem; font-size: 1rem; color: hsl(var(--primary)); background: #fff; border: 1px solid hsl(215 16% 60%); border-radius: 0.5rem; }
+.pd-field input::placeholder { color: hsl(215 14% 46%); }
+.pd-field input:focus-visible { outline: 3px solid hsl(200 70% 40% / 0.4); outline-offset: 1px; border-color: hsl(var(--secondary)); }
+.pd-field input[aria-invalid="true"] { border-color: #b91c1c; }
+.pd-hint { margin-top: 0.4rem; font-size: 0.875rem; color: hsl(215 16% 40%); }
+.pd-submit { width: 100%; margin-top: 1.75rem; }
+.pd-submit:disabled { opacity: 0.65; cursor: wait; }
+.pd-error { margin-top: 1.25rem; padding: 0.85rem 1rem; border-radius: 0.5rem; background: #fef2f2; color: #991b1b; }
+.pd-error a, .pd-success a, .pd-contactline a { text-decoration: underline; }
+.pd-success { text-align: center; padding: 2rem 0; outline: none; }
+.pd-contactline { margin-top: 2rem; }
+.pd-hp { position: absolute; left: -9999px; }
+[hidden] { display: none !important; }
+@media (min-width: 640px) { .pd-fields { grid-template-columns: 1fr 1fr; } .pd-wide { grid-column: 1 / -1; } }
+@media (max-width: 639px) { .pd-formcard { padding: 1.5rem; } }
+@media (min-width: 640px) { .pd-grid4 { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 768px) {
+  .pd-grid2 { grid-template-columns: repeat(2, 1fr); }
+  .pd-grid3 { grid-template-columns: repeat(3, 1fr); }
+  .pd-price { grid-template-columns: 1.3fr 1fr; }
+}
+@media (min-width: 1024px) { .pd-grid4 { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 639px) {
+  .pd-hero { padding: 3.5rem 0 4rem; }
+  .pd-hero h1 { font-size: 2.5rem; }
+  .pd-board { padding: 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
